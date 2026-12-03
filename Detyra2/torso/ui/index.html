@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="sq">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Search Lab · Detyra 2</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><span class="mark" aria-hidden="true">S</span><div><strong>Search Lab</strong><small>Inteligjencë artificiale · Detyra 2</small></div></div>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>Torso Decompositions</h1>
+      <p>Krahaso kërkimin e rastësishëm me Hill Climbing dhe ndiq si ndryshon grafi në çdo eliminim.</p>
+    </div>
+    <div class="layout">
+      <aside>
+        <section class="panel">
+          <h2>Konfiguro eksperimentin</h2>
+          <form id="experiment">
+            <div class="presets"><button type="button" class="pill" data-size="8">8 nyje</button><button type="button" class="pill" data-size="20">20 nyje</button></div>
+            <div class="fields">
+              <label>Nyje<input id="nodes" type="number" min="5" max="30" value="8" required></label>
+              <label>Seed<input id="seed" type="number" min="0" max="1000000" value="42" required></label>
+              <label>Nisje<input id="starts" type="number" min="1" max="100" value="8" required></label>
+              <label>Prova për nisje<input id="steps" type="number" min="0" max="1000" value="25" required></label>
+            </div>
+            <button class="primary" type="submit" id="run">Ekzekuto eksperimentin</button>
+            <p id="run-error" class="error" role="alert"></p>
+          </form>
+        </section>
+        <details class="panel proof">
+          <summary>Pse ky është kufiri optimal?</summary>
+          <p>Dy trekëndëshat ndajnë nyjën 0. Me zero ose një heqje mbetet të paktën një klikë me tri nyje. Dy heqje, nga një prej secilit trekëndësh, mund të lënë një pemë me gjerësi 1. Kur mbetet vetëm një nyje, gjerësia është 0.</p>
+          <p id="exact-front"></p>
+          <p>Hipervolumi (HV) mat zonën e mbuluar nga zgjidhjet në koordinatat (gjerësia, t), me pikë reference (n, n). Më i madh është më mirë.</p>
+        </details>
+      </aside>
+      <div class="workspace">
+        <section class="panel results" aria-labelledby="results-title">
+          <div class="heading"><h2 id="results-title">Krahasimi i rezultateve</h2><span id="status" class="status" role="status">Duke u ngarkuar…</span></div>
+          <div id="scores"></div>
+          <p id="budget" class="muted" hidden></p>
+        </section>
+        <section class="panel graph-panel" aria-labelledby="graph-title">
+          <div class="heading"><h2 id="graph-title">Eliminimi i nyjeve</h2><span id="source" class="status"></span></div>
+          <div class="graph-controls">
+            <label for="solution">Zgjidhja e gjetur</label>
+            <select id="solution" disabled></select>
+          </div>
+          <div id="order" class="order" aria-label="Renditja e eliminimit"></div>
+          <svg id="graph" role="img" aria-label="Grafi sintetik"></svg>
+          <div class="legend"><span><i></i>Lidhje fillestare</span><span><i class="dash"></i>Lidhje e shtuar</span><span><i class="dot"></i>Nyja e radhës</span></div>
+          <div class="replay">
+            <button id="back" type="button" class="secondary" disabled>Hapi prapa</button>
+            <button id="next" type="button" class="primary" disabled>Hapi tjetër</button>
+            <span id="step-count" class="muted"></span>
+          </div>
+          <p id="step-note" class="step-note" aria-live="polite"></p>
+        </section>
+        <section class="panel trace-panel" aria-labelledby="trace-title">
+          <div class="heading"><h2 id="trace-title">Gjurma e Hill Climbing</h2><span class="status">Nisja e parë</span></div>
+          <p id="trace-note">Zgjidh një rresht për të parë renditjen e provuar në graf.</p>
+          <div class="replay trace-controls">
+            <button id="trace-back" type="button" class="secondary" disabled>Prova paraardhëse</button>
+            <button id="trace-next" type="button" class="secondary" disabled>Prova tjetër</button>
+            <button id="trace-play" type="button" class="primary" disabled>Luaj gjurmën</button>
+          </div>
+          <p id="trace-current" class="step-note" aria-live="polite" hidden></p>
+          <div class="trace-scroll"><table><thead><tr><th scope="col">Prova</th><th scope="col">Ndërrimi</th><th scope="col">HV i renditjes</th><th scope="col">Vendimi</th></tr></thead><tbody id="trace"></tbody></table></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
