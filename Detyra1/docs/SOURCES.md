@@ -10,7 +10,7 @@ The syllabus covers problem representations, objective functions, search-space
 calculations, DFS/BFS/iterative deepening and constraint satisfaction.
 
 The accompanying `Detyra1.md` was copied from the existing workspace file
-`../detyra1-ready-sample/docs/Detyra1.md` (path relative to the project root).
+`../../detyra1-ready-sample/docs/Detyra1.md` (path relative to `Detyra1/`).
 Its substantive requirements were compared with the online brief during setup.
 It is a local transcription, not a byte-for-byte download of the current upstream
 file. Direct shell download was unavailable because host resolution failed.

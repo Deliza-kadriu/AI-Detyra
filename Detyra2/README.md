@@ -1,5 +1,7 @@
 # Detyra 2 — Inteligjenca Artificiale
 
+[Përmbledhja e detyrave](../README.md) · [Detyra 1](../Detyra1/README.md)
+
 Zgjidhjet për [detyrën semestrale](https://github.com/adrianymeri/Artificial-Intelligence-2026/blob/main/Detyra2.md) përdorin Python 3.10+. Ekzekuto komandat nga rrënja e repos. Vetëm opsioni `--solve` te SAT kërkon paketën `python-sat`.
 
 ## 1. Blocked N-Queens me A*

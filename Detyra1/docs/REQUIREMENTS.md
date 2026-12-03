@@ -1,7 +1,7 @@
 # Assignment requirement map
 
 The assignment brief is `Detyra1.md`; `../report.md` explains the implementation
-and its assumptions. All commands below run from the project root with Python
+and its assumptions. All commands below run from `Detyra1/` with Python
 3.10+ and no external packages or network access.
 
 | Requirement | Implementation / explanation | Evidence |
@@ -51,8 +51,7 @@ python3 verify_results.py
 `reproduce.py` regenerates search outputs and runs all checks. Verification
 validates saved solutions without rerunning searches. Commit the source,
 documentation, fixtures, tests and verified results to Git; the project
-`.gitignore` excludes Python caches and local environments. See `../README.md`
-for the initial Git commands.
+`.gitignore` excludes Python caches and local environments.
 
 ## Interactive demonstration
 
@@ -70,3 +69,12 @@ inputs, per-trial validation, budget stops and the largest observed success.
 Prior exact-example timings and mathematical limits appear in a separate panel.
 The distinction between practical completion, existence and uniqueness is
 explained in the report; no sampled largest success is called a universal limit.
+
+## Optional enhanced Golfers search
+
+The required numeric DFS remains the default. `golfers_explore.py` adds clearly
+labelled constraint-ordered restarts and a 32-player structure-guided mode, with
+best-prefix retention. The recorded extra modes reach seven and nine weeks
+respectively; they do not claim a ten-week discovery. UI and CLI expose strategy,
+seed, per-attempt and global budgets. See the report for the mathematical
+candidate-ordering construction and the distinction from uninformed DFS.
